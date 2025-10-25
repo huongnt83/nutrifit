@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NutriFit – Tập Luyện</title>
+<style>
+:root{
+  --fg:#111827; --muted:#6b7280; --line:#e5e7eb; --bg:#fff;
+  --c2:#16a34a; --accent:#111;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--fg);background:var(--bg)}
+.wrap{max-width:1100px;margin:0 auto;padding:16px}
+
+/* Header */
+header{display:flex;align-items:center;gap:12px;padding:10px 0 0}
+header h1{margin:0 auto 0 0;font-size:40px;font-weight:900;text-align:center}
+header p{position:absolute;left:50%;transform:translateX(-50%);top:56px;color:#444;font-size:14px}
+header .back{font-size:28px;cursor:pointer}
+header .icons{margin-left:auto;display:flex;gap:10px}
+header .ico{width:28px;height:28px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center}
+
+/* Section heading */
+h2.section{
+  font-size:28px;font-weight:700;margin:30px 0 16px;
+}
+h2.section span{color:var(--c2);margin-right:6px}
+
+/* Search bar */
+.searchbar{
+  position:relative;
+  margin:0 auto 20px;
+  max-width:600px;
+}
+.searchbar input{
+  width:100%;
+  padding:10px 40px;
+  border:1px solid var(--line);
+  border-radius:999px;
+  font-size:15px;
+}
+.searchbar .icon{
+  position:absolute;left:14px;top:9px;font-size:18px;color:#777;
+}
+.searchbar .filter{
+  position:absolute;right:14px;top:7px;font-size:18px;color:#777;
+}
+
+/* Exercise cards */
+.exercises{display:flex;gap:20px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}
+.exercises::-webkit-scrollbar{display:none}
+.exercise{
+  flex:0 0 250px;
+  border:1px solid var(--line);
+  border-radius:16px;
+  background:#fafafa;
+  text-align:center;
+  padding:10px;
+}
+.exercise img{
+  width:100%;
+  height:180px;
+  object-fit:cover;
+  border-radius:12px;
+}
+.exercise h4{margin:8px 0 4px;font-size:17px}
+.exercise p{margin:2px 0;font-size:14px;color:#444}
+.arrow{
+  font-size:40px;
+  align-self:center;
+  color:#666;
+  margin-left:10px;
+  cursor:pointer;
+}
+
+/* AI section */
+.ai-section{
+  background:#f9fafb;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:18px;
+  margin-top:20px;
+}
+.ai-section h3{margin-top:0;font-size:18px}
+.ai-section p{font-size:15px;line-height:1.6;margin:8px 0;color:#333}
+.ai-section strong{color:#000}
+
+/* Chat box */
+.chatbox{
+  margin-top:20px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  border:1px solid var(--line);
+  border-radius:999px;
+  padding:10px 16px;
+  max-width:300px;
+}
+.chatbox input{
+  flex:1;
+  border:none;
+  outline:none;
+  font-size:14px;
+}
+.chatbox .send{
+  background:#111;
+  color:#fff;
+  border:none;
+  border-radius:50%;
+  width:28px;
+  height:28px;
+  font-size:16px;
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <div class="back" onclick="history.back()">←</div>
+  <div style="text-align:center;flex:1;">
+    <h1>NutriFit</h1>
+    <p>Tổng quan sức khoẻ hằng ngày</p>
+  </div>
+  <div class="icons">
+    <div class="ico">⚙️</div>
+    <div class="ico">👤</div>
+    <div class="ico">⋮</div>
+  </div>
+</header>
+
+<main class="wrap">
+  <h2 class="section"><span>02</span>Tập Luyện</h2>
+
+  <!-- Search -->
+  <div class="searchbar">
+    <span class="icon">🔍</span>
+    <input type="text" placeholder="Search...">
+    <span class="filter">⚙️</span>
+  </div>
+
+  <!-- Suggested workouts -->
+  <h3 style="margin:10px 0 12px;">AI gợi ý bài tập cho bạn</h3>
+  <div style="display:flex;align-items:center;">
+    <div class="exercises">
+
+  <!-- BUỔI SÁNG -->
+  <div class="exercise">
+    <h4>Buổi Sáng</h4>
+    <div class="video" role="region" aria-label="Video hướng dẫn chống đẩy">
+      <iframe
+        src="https://www.youtube.com/embed/WDIpL0pjun0"
+        title="Hướng dẫn chống đẩy đúng cách - NASM"
+        loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen>
+      </iframe>
+    </div>
+    <p>Chống đẩy + Giãn cơ</p>
+    <p>15 phút • Đốt 120 calo</p>
+  </div>
+
+  <!-- BUỔI TRƯA -->
+  <div class="exercise">
+    <h4>Buổi Trưa</h4>
+    <div class="video" role="region" aria-label="Video Plank và bài tập bụng">
+      <iframe
+        src="https://www.youtube.com/embed/HmvTI9ozGFk"
+        title="20 MIN PLANK & ABS NO REPEAT | Strong Core Workout"
+        loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen>
+      </iframe>
+    </div>
+    <p>Plank + Bài tập bụng</p>
+    <p>20 phút • Đốt 180 calo</p>
+  </div>
+
+  <!-- BUỔI TỐI -->
+  <div class="exercise">
+    <h4>Buổi Tối</h4>
+    <div class="video" role="region" aria-label="Video Yoga thư giãn buổi tối">
+      <iframe
+        src="https://www.youtube.com/embed/6qg3r4zZE_k"
+        title="Yoga With Adriene – Plank Pose / Yoga thư giãn"
+        loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen>
+      </iframe>
+    </div>
+    <p>Yoga thư giãn</p>
+    <p>25 phút • Đốt 150 calo</p>
+  </div>
+
+</div>
+    <div class="arrow">➜</div>
+  </div>
+
+  <!-- AI analysis -->
+  <div class="ai-section">
+    <h3>Phân Tích & Gợi ý từ NutriFit AI:</h3>
+    <p>Chào bạn,</p>
+    <p>
+      Dựa trên mức năng lượng tiêu hao trung bình và mục tiêu giảm mỡ, NutriFit AI đề xuất kế hoạch tập luyện
+      60 phút/ngày, kết hợp bài tập cường độ trung bình và giãn cơ phục hồi.
+    </p>
+    <p><strong>Lưu ý quan trọng từ NutriFit AI:</strong> Nên khởi động ít nhất 5 phút trước khi tập và
+      dành 10 phút để giãn cơ sau buổi tập. Theo dõi nhịp tim, giữ nhịp thở đều và không tập quá sức.
+    </p>
+  </div>
+
+  <!-- Chat box -->
+  <div class="chatbox">
+    <input type="text" placeholder="Chat với AI...">
+    <button class="send">➤</button>
+  </div>
+
+</main>
+
+</body>
+</html>

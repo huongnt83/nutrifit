@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NutriFit – Dinh Dưỡng</title>
+<style>
+:root{
+  --fg:#111827; --muted:#6b7280; --line:#e5e7eb; --bg:#fff;
+  --c1:#d97706; --accent:#111;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--fg);background:var(--bg)}
+.wrap{max-width:1100px;margin:0 auto;padding:16px}
+
+/* Header */
+header{display:flex;align-items:center;gap:12px;padding:10px 0 0}
+header h1{margin:0 auto 0 0;font-size:40px;font-weight:900;text-align:center}
+header p{position:absolute;left:50%;transform:translateX(-50%);top:56px;color:#444;font-size:14px}
+header .back{font-size:28px;cursor:pointer}
+header .icons{margin-left:auto;display:flex;gap:10px}
+header .ico{width:28px;height:28px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center}
+
+/* Section heading */
+h2.section{
+  font-size:28px;font-weight:700;margin:30px 0 16px;
+}
+h2.section span{color:var(--c1);margin-right:6px}
+
+/* Search bar */
+.searchbar{
+  position:relative;
+  margin:0 auto 20px;
+  max-width:600px;
+}
+.searchbar input{
+  width:100%;
+  padding:10px 40px;
+  border:1px solid var(--line);
+  border-radius:999px;
+  font-size:15px;
+}
+.searchbar .icon{
+  position:absolute;left:14px;top:9px;font-size:18px;color:#777;
+}
+.searchbar .filter{
+  position:absolute;right:14px;top:7px;font-size:18px;color:#777;
+}
+
+/* Meal cards */
+.meals{display:flex;gap:20px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}
+.meals::-webkit-scrollbar{display:none}
+.meal{
+  flex:0 0 250px;
+  border:1px solid var(--line);
+  border-radius:16px;
+  background:#fafafa;
+  text-align:center;
+  padding:10px;
+}
+.meal img{
+  width:100%;
+  height:180px;
+  object-fit:cover;
+  border-radius:12px;
+}
+.meal h4{margin:8px 0 4px;font-size:17px}
+.meal p{margin:2px 0;font-size:14px;color:#444}
+.arrow{
+  font-size:40px;
+  align-self:center;
+  color:#666;
+  margin-left:10px;
+  cursor:pointer;
+}
+
+/* AI section */
+.ai-section{
+  background:#f9fafb;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:18px;
+  margin-top:20px;
+}
+.ai-section h3{margin-top:0;font-size:18px}
+.ai-section p{font-size:15px;line-height:1.6;margin:8px 0;color:#333}
+.ai-section strong{color:#000}
+
+/* Chat box */
+.chatbox{
+  margin-top:20px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  border:1px solid var(--line);
+  border-radius:999px;
+  padding:10px 16px;
+  max-width:300px;
+}
+.chatbox input{
+  flex:1;
+  border:none;
+  outline:none;
+  font-size:14px;
+}
+.chatbox .send{
+  background:#111;
+  color:#fff;
+  border:none;
+  border-radius:50%;
+  width:28px;
+  height:28px;
+  font-size:16px;
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <div class="back" onclick="history.back()">←</div>
+  <div style="text-align:center;flex:1;">
+    <h1>NutriFit</h1>
+    <p>Tổng quan sức khoẻ hằng ngày</p>
+  </div>
+  <div class="icons">
+    <div class="ico">⚙️</div>
+    <div class="ico">👤</div>
+    <div class="ico">⋮</div>
+  </div>
+</header>
+
+<main class="wrap">
+  <h2 class="section"><span>01</span>Dinh Dưỡng</h2>
+
+  <!-- Search -->
+  <div class="searchbar">
+    <span class="icon">🔍</span>
+    <input type="text" placeholder="Search...">
+    <span class="filter">⚙️</span>
+  </div>
+
+  <!-- Suggested meals -->
+  <h3 style="margin:10px 0 12px;">AI đề xuất cho bạn</h3>
+  <div style="display:flex;align-items:center;">
+    <div class="meals">
+      <div class="meal">
+        <h4>Bữa Sáng</h4>
+        <img src="anh 1.png" alt="Bữa sáng">
+        <p>Yến Mạch Ngũ Cốc & Hoa Quả</p>
+        <p>380 Cal • 15g • Carb: 55g</p>
+      </div>
+      <div class="meal">
+        <h4>Bữa Trưa</h4>
+        <img src="anh 2.png" alt="Bữa trưa">
+        <p>Salad Gà Nướng & Hạt</p>
+        <p>450 Cal • 20g • Carb: 25g</p>
+      </div>
+      <div class="meal">
+        <h4>Bữa Tối</h4>
+        <img src="anh 3.png" alt="Bữa tối">
+        <p>Cá Hồi Áp Chảo & Rau Măng Tây</p>
+        <p>420 Cal • 38g • Carb: 15g</p>
+      </div>
+    </div>
+    <div class="arrow">➜</div>
+  </div>
+
+  <!-- AI suggestion -->
+  <div class="ai-section">
+    <h3>Phân Tích & Gợi ý từ NutriFit AI:</h3>
+    <p>Chào bạn,</p>
+    <p>
+      Dựa trên thông tin về tiền sử tiểu đường và huyết áp cao, NutriFit AI đã thiết lập thực đơn này
+      để giúp bạn kiểm soát hiệu quả đường huyết và huyết áp, đồng thời hỗ trợ mục tiêu giảm cân an toàn.
+    </p>
+    <p><strong>Lưu ý quan trọng từ NutriFit AI:</strong> Bạn nên duy trì uống đủ nước mỗi ngày và kết hợp
+      với lịch tập luyện đã được đề xuất để đạt hiệu quả tốt nhất. Hãy theo dõi tiến trình của mình
+      trên ứng dụng và liên hệ với bác sĩ hoặc chuyên gia dinh dưỡng nếu có bất kỳ thắc mắc nào.
+    </p>
+  <h3>Calorie Tracker</h3>
+    <p>Tư vấn khẩu phần ăn cho các bữa trong ngày (Sáng – Trưa – Tối)</p>
+  </header>
+
+  <main>
+    <!-- Phần chọn món và xem dinh dưỡng -->
+    <section class="card">
+      <h3>1️⃣ Tính calories cho món ăn</h3>
+      <label for="foodSelect">Chọn món:</label>
+      <select id="foodSelect"></select>
+      <button id="btnCalc">Tính dinh dưỡng</button>
+      <div id="result" class="result"></div>
+    </section>
+
+    <!-- Phần thêm món mới -->
+    <section class="card">
+      <h3>2️⃣ Thêm món ăn mới</h3>
+      <div class="grid">
+        <input id="newName" placeholder="Tên món (ví dụ: Bún chả)" />
+        <input id="newCal" type="number" placeholder="Calories (kcal)" />
+        <input id="newProtein" type="number" placeholder="Protein (g)" />
+        <input id="newFat" type="number" placeholder="Fat (g)" />
+        <input id="newCarb" type="number" placeholder="Carb (g)" />
+      </div>
+      <button id="btnAdd">Thêm món</button>
+    </section>
+
+    <!-- Phần gợi ý khẩu phần -->
+    <section class="card">
+      <h3>3️⃣ Gợi ý khẩu phần ăn trong ngày</h3>
+      <div id="mealPlans"></div>
+      <p class="hint">✨ Gợi ý cho 1 người trung bình (≈ 2000 kcal/ngày)</p>
+      <div id="dailySummary" class="result"></div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+  </div>
+
+  <!-- Chat box -->
+  <div class="chatbox">
+    <input type="text" placeholder="Chat với AI...">
+    <button class="send">➤</button>
+  </div>
+
+</main>
+
+</body>
+</html>

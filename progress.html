@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NutriFit · 04 Tiến trình – Theo dõi cân nặng</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="back" href="index.html">←</a>
+    <h1>NutriFit</h1>
+  </header>
+  <p class="subtitle">Tổng quan sức khoẻ hằng ngày</p>
+
+  <main class="container">
+    <div class="nav">
+      <a href="index.html">Trang chủ</a>
+      <a href="appointments.html">Lịch khám</a>
+      <a href="calendar.html">Lịch tháng</a>
+      <a href="book.html">Đặt lịch</a>
+      <a href="#" class="btn">04. Tiến trình</a>
+    </div>
+
+    <h2 style="color:#0ea5e9;margin:10px 0">04 Tiến trình – Theo dõi cân nặng</h2>
+
+    <!-- KPIs -->
+    <section class="grid grid-3">
+      <div class="card kpi">
+        <div><h3>Cân nặng hiện tại</h3><div class="small">Lần ghi gần nhất</div></div>
+        <div class="num" id="kpi-current">-- kg</div>
+      </div>
+      <div class="card kpi">
+        <div><h3>Mục tiêu</h3><div class="small">Đặt mục tiêu cân nặng</div></div>
+        <div class="num"><span id="kpi-goal">-- kg</span></div>
+      </div>
+      <div class="card kpi">
+        <div><h3>Thay đổi 7 ngày</h3><div class="small">Xu hướng gần đây</div></div>
+        <div class="num" id="kpi-change">-- kg</div>
+      </div>
+    </section>
+
+    <!-- Chart -->
+    <section class="card" style="margin-top:16px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px">
+        <h3 style="margin:0">Biểu đồ cân nặng</h3>
+        <div class="small">Hiển thị 60 ngày gần nhất</div>
+      </div>
+      <canvas id="chart" width="980" height="320" style="width:100%;height:auto"></canvas>
+      <div class="small">* Đường nét đứt là mục tiêu.</div>
+    </section>
+
+    <!-- Form add weight + goal -->
+    <section class="grid grid-2" style="margin-top:16px">
+      <div class="card">
+        <h3>Ghi cân nặng</h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px">
+          <div><div class="small">Ngày</div><input id="date" type="date" class="input"></div>
+          <div><div class="small">Cân nặng (kg)</div><input id="weight" type="number" step="0.1" class="input" placeholder="vd. 53.5"></div>
+        </div>
+        <div style="margin-top:10px"><div class="small">Ghi chú (tuỳ chọn)</div><input id="note" class="input" placeholder="vd. sau bữa sáng"></div>
+        <div style="margin-top:12px"><button class="btn primary" id="add">Lưu</button></div>
+      </div>
+
+      <div class="card">
+        <h3>Mục tiêu cá nhân</h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px">
+          <div><div class="small">Chiều cao (cm)</div><input id="height" type="number" class="input" placeholder="vd. 160"></div>
+          <div><div class="small">Mục tiêu (kg)</div><input id="goal" type="number" step="0.1" class="input" placeholder="vd. 52.0"></div>
+        </div>
+        <div style="margin-top:12px"><button class="btn" id="saveGoal">Cập nhật mục tiêu</button></div>
+        <p class="small" id="bmiTxt" style="margin-top:8px"></p>
+      </div>
+    </section>
+
+    <!-- Table -->
+    <section class="card" style="margin-top:16px">
+      <h3 style="margin-top:0">Nhật ký cân nặng</h3>
+      <table class="table">
+        <thead><tr><th>Ngày</th><th>Cân nặng (kg)</th><th>Ghi chú</th><th></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </section>
+
+    <!-- AI tips -->
+    <section class="ai-box">
+      <h3>Phân tích & Gợi ý từ NutriFit AI</h3>
+      <p class="small" id="aiTip">Cập nhật mục tiêu & thêm vài bản ghi để nhận gợi ý thông minh.</p>
+    </section>
+
+  </main>
+
+  <script>
+    const LS = 'nutrifit_weight_logs_v1';
+    const CFG = 'nutrifit_weight_cfg_v1';
+
+    function load(){ try{return JSON.parse(localStorage.getItem(LS))||[]}catch(e){return[]} }
+    function save(v){ localStorage.setItem(LS, JSON.stringify(v)) }
+    function loadCfg(){ try{return JSON.parse(localStorage.getItem(CFG))||{height:null,goal:null}}catch(e){return{height:null,goal:null}} }
+    function saveCfg(c){ localStorage.setItem(CFG, JSON.stringify(c)) }
+
+    function toYMD(d){ const y=d.getFullYear(), m=String(d.getMonth()+1).padStart(2,'0'), dd=String(d.getDate()).padStart(2,'0'); return y+'-'+m+'-'+dd }
+    function parseYMD(s){ const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d) }
+
+    // init date default today
+    (function(){ const now=new Date(); date.value=toYMD(now) })();
+
+    function render(){
+      const list = load().sort((a,b)=> a.date.localeCompare(b.date));
+      const cfg = loadCfg();
+      // KPIs
+      const current = list.length? list[list.length-1].w.toFixed(1)+' kg' : '-- kg';
+      document.getElementById('kpi-current').textContent = current;
+      document.getElementById('kpi-goal').textContent = cfg.goal? (cfg.goal.toFixed(1)+' kg') : '-- kg';
+
+      // change 7 days
+      const weekAgo = toYMD(new Date(Date.now()-7*86400000));
+      const recent = list.filter(x=> x.date >= weekAgo);
+      let change = '-- kg';
+      if(recent.length>=2){ change = (recent[recent.length-1].w - recent[0].w).toFixed(1)+' kg'; }
+      document.getElementById('kpi-change').textContent = change;
+
+      // BMI text
+      const heightM = cfg.height? cfg.height/100 : null;
+      let bmiTxt = '';
+      if(heightM && list.length){
+        const bmi = (list[list.length-1].w / (heightM*heightM)).toFixed(1);
+        let range=''; const v=parseFloat(bmi);
+        if(v<18.5) range='(Thiếu cân)'; else if(v<23) range='(Bình thường)'; else if(v<25) range='(Thừa cân)'; else range='(Béo phì)';
+        bmiTxt = 'BMI hiện tại: '+bmi+' '+range;
+      }
+      document.getElementById('bmiTxt').textContent = bmiTxt;
+
+      // Table
+      const rows = document.getElementById('rows');
+      rows.innerHTML='';
+      for(const it of list.slice().reverse()){
+        const tr = document.createElement('tr');
+        tr.innerHTML = '<td>'+it.date+'</td><td>'+it.w.toFixed(1)+'</td><td>'+(it.note||'')+'</td><td><button class="btn" data-del="'+it.date+'">Xoá</button></td>';
+        rows.appendChild(tr);
+      }
+      rows.querySelectorAll('button[data-del]').forEach(btn=>{
+        btn.onclick = ()=>{
+          const d=btn.getAttribute('data-del');
+          const nlist = load().filter(x=>x.date!==d);
+          save(nlist); render();
+        }
+      });
+
+      // Chart
+      drawChart(list, cfg.goal);
+
+      // AI Tip
+      const tip = aiAdvice(list, cfg.goal, heightM);
+      document.getElementById('aiTip').innerHTML = tip;
+    }
+
+    function aiAdvice(list, goal, heightM){
+      if(!list.length) return 'Hãy thêm vài bản ghi cân nặng để NutriFit AI phân tích xu hướng và đưa ra gợi ý phù hợp.';
+      const last = list[list.length-1].w;
+      let msg = 'Cân nặng hiện tại: <b>'+last.toFixed(1)+' kg</b>.';
+      if(goal){
+        const diff = (last - goal).toFixed(1);
+        if(last>goal) msg += ' Bạn cao hơn mục tiêu <b>'+diff+' kg</b>.';
+        else if(last<goal) msg += ' Bạn thấp hơn mục tiêu <b>'+Math.abs(diff)+' kg</b> (duy trì nhé!).';
+        else msg += ' Bạn đã đạt đúng mục tiêu!';
+      }
+      if(list.length>=2){
+        const delta7 = list.slice(-Math.min(7,list.length));
+        const change = (delta7[delta7.length-1].w - delta7[0].w);
+        if(change<-0.5) msg += ' Xu hướng 7 ngày: giảm tốt. Hãy chú ý ăn đủ đạm và ngủ đủ.';
+        else if(change>0.5) msg += ' Xu hướng 7 ngày: tăng đáng kể. Cân nhắc điều chỉnh khẩu phần hoặc tăng vận động.';
+        else msg += ' Xu hướng 7 ngày: ổn định.';
+      }
+      if(heightM){
+        const bmi = last/(heightM*heightM);
+        if(bmi>=25) msg += ' Ưu tiên đi bộ nhanh ≥ 7.000 bước/ngày và giảm đồ ngọt.';
+        if(bmi<18.5) msg += ' Tăng năng lượng/nhóm carb tốt và tập nhẹ nhàng.';
+      }
+      return msg;
+    }
+
+    function drawChart(list, goal){
+      const cvs = document.getElementById('chart'); const ctx=cvs.getContext('2d');
+      ctx.clearRect(0,0,cvs.width,cvs.height);
+      // padding
+      const P = {l:50, r:20, t:20, b:28};
+      const W = cvs.width - P.l - P.r;
+      const H = cvs.height - P.t - P.b;
+
+      // subset 60 days
+      const subset = list.slice(-60);
+      if(subset.length===0){
+        ctx.fillStyle='#64748b'; ctx.fillText('Chưa có dữ liệu', P.l+10, P.t+20); return;
+      }
+      const xs = subset.map(x=> new Date(x.date).getTime()/86400000 ); // days
+      const ys = subset.map(x=> x.w);
+      const xMin = Math.min(...xs), xMax=Math.max(...xs);
+      const yMin = Math.min(...ys, goal||Infinity) - 1;
+      const yMax = Math.max(...ys, goal||-Infinity) + 1;
+      const xScale = v => P.l + (W * (v - xMin) / Math.max(1,(xMax-xMin)));
+      const yScale = v => P.t + (H * (1 - (v - yMin) / (yMax - yMin)));
+
+      // axes
+      ctx.strokeStyle='#e2e8f0'; ctx.lineWidth=1;
+      ctx.beginPath(); ctx.moveTo(P.l,P.t); ctx.lineTo(P.l,P.t+H); ctx.lineTo(P.l+W,P.t+H); ctx.stroke();
+
+      // y ticks
+      ctx.fillStyle='#64748b'; ctx.font='12px sans-serif';
+      const steps=4; for(let i=0;i<=steps;i++){ const y = yMin + (i*(yMax-yMin)/steps); const yy=yScale(y);
+        ctx.strokeStyle='#f1f5f9'; ctx.beginPath(); ctx.moveTo(P.l,yy); ctx.lineTo(P.l+W,yy); ctx.stroke();
+        ctx.fillText(y.toFixed(0)+' kg', 4, yy+4);
+      }
+
+      // goal line
+      if(goal){ ctx.strokeStyle='#94a3b8'; ctx.setLineDash([6,6]); ctx.beginPath(); ctx.moveTo(P.l, yScale(goal)); ctx.lineTo(P.l+W, yScale(goal)); ctx.stroke(); ctx.setLineDash([]); }
+
+      // weight line
+      ctx.strokeStyle='#6b8afd'; ctx.lineWidth=2;
+      ctx.beginPath();
+      subset.forEach((pt,i)=>{
+        const x=xScale(new Date(pt.date).getTime()/86400000), y=yScale(pt.w);
+        if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+      });
+      ctx.stroke();
+
+      // points
+      ctx.fillStyle='#6b8afd';
+      subset.forEach(pt=>{ const x=xScale(new Date(pt.date).getTime()/86400000), y=yScale(pt.w); ctx.beginPath(); ctx.arc(x,y,3,0,Math.PI*2); ctx.fill(); });
+    }
+
+    // events
+    document.getElementById('add').onclick = ()=>{
+      const d = date.value, w = parseFloat(weight.value);
+      if(!d || isNaN(w)){ alert('Vui lòng nhập ngày và cân nặng hợp lệ!'); return; }
+      const logs = load().filter(x=>x.date!==d); // avoid duplicate date
+      logs.push({date:d, w:w, note:note.value.trim()}); save(logs); render();
+      weight.value=''; note.value='';
+    };
+
+    document.getElementById('saveGoal').onclick = ()=>{
+      const cfg = loadCfg(); const h = parseFloat(height.value); const g = parseFloat(goal.value);
+      if(!isNaN(h)) cfg.height=h; if(!isNaN(g)) cfg.goal=g; saveCfg(cfg); render();
+    };
+
+    render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đặt lịch khám</title><link rel="stylesheet" href="style.css"></head>
+<body><div class="container">
+<h2><div class="back" onclick="history.back()">Home</div></h2>
+  <div class="header"><div class="brand">NutriFit · Đặt Lịch</div>
+    <nav class="nav"><a href="my-appointments.html">Danh sách</a><a href="book.html">Đặt lịch</a><a href="calendar.html">Lịch tháng</a></nav></div>
+
+  <div class="grid grid-2">
+    <div class="card">
+      <div class="section-title">Thông tin lịch khám</div>
+      <div class="label">Ngày khám</div><input id="date" type="date" class="input"/>
+      <div class="label">Giờ khám</div><input id="time" type="time" class="input"/>
+      <div class="label">Loại khám</div>
+      <select id="type" class="input">
+        <option value="Tổng quát">Tổng quát</option><option value="Dinh dưỡng">Dinh dưỡng</option>
+        <option value="Tim mạch">Tim mạch</option><option value="Mắt">Mắt</option><option value="Răng hàm mặt">Răng hàm mặt</option>
+      </select>
+      <div class="label">Bác sĩ/Phòng khám</div><input id="provider" class="input" placeholder="VD: BS. Lan – Phòng khám ABC"/>
+      <div class="label">Ghi chú</div><textarea id="note" class="input" rows="3" placeholder="VD: mang kết quả xét nghiệm, BHYT..."></textarea>
+      <div style="margin-top:12px;display:flex;gap:10px"><button class="btn primary" id="save">Lưu lịch</button><button class="btn" id="aiSuggest">Gợi ý giờ phù hợp (AI)</button></div>
+      <p class="notice" id="aiMsg" style="display:none;margin-top:12px"></p>
+    </div>
+    <div class="card"><div class="section-title">Gợi ý nhanh</div>
+      <ul><li>Bận buổi sáng → gợi ý 17:00 – 19:00</li><li>Cần nhịn ăn → gợi ý 07:30 – 09:00</li><li>Khám dinh dưỡng → cách bữa chính 2–3 giờ</li></ul>
+    </div>
+  </div>
+  <div class="footer">© NutriFit – Your Health, Simplified.</div>
+</div>
+<script>
+const LS_KEY = "nutrifit_appointments_v1";
+function loadAppointments(){ try{ return JSON.parse(localStorage.getItem(LS_KEY))||[] }catch(e){ return [] } }
+function saveAppointments(list){ localStorage.setItem(LS_KEY, JSON.stringify(list)) }
+function uid(){ return Math.random().toString(36).slice(2,10) }
+function toYMD(d){ const y=d.getFullYear(); const m=String(d.getMonth()+1).padStart(2,'0'); const day=String(d.getDate()).padStart(2,'0'); return `${y}-${m}-${day}` }
+function fromYMD(s){ const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d) }
+function formatTime(hm){ const [h,m]=hm.split(':').map(Number); const suf=h>=12?'PM':'AM'; const hh=((h+11)%12+1); return `${String(hh).padStart(2,'0')}:${String(m).padStart(2,'0')} ${suf}` }
+
+(function init(){ const d=document.getElementById('date'); const t=document.getElementById('time'); const now=new Date(); d.value=toYMD(now);
+  let mins=now.getMinutes(); const rounded=new Date(now.getFullYear(),now.getMonth(),now.getDate(), now.getHours(), mins<30?30:0);
+  t.value=String(rounded.getHours()).padStart(2,'0')+':'+String(rounded.getMinutes()).padStart(2,'0'); })();
+document.getElementById('save').onclick=()=>{ const appt={ id:uid(), date:date.value, time:time.value, type:type.value,
+  provider:provider.value||'Chưa xác định', note:note.value, status:'scheduled' };
+  if(!appt.date||!appt.time){ alert('Vui lòng chọn ngày/giờ!'); return; } const list=loadAppointments(); list.push(appt); saveAppointments(list);
+  alert('✅ Đã lưu lịch khám!'); location.href='my-appointments.html'; };
+document.getElementById('aiSuggest').onclick=()=>{ const typeVal=type.value; const msgEl=document.getElementById('aiMsg'); let s='';
+  if(typeVal==='Dinh dưỡng') s='Nên khám cách bữa ăn chính ít nhất 2–3 giờ. Gợi ý 09:30 hoặc 15:30.';
+  else if(typeVal==='Tổng quát') s='Nếu cần xét nghiệm máu nhịn ăn, đặt khung 07:30–09:00.';
+  else s='Khung giờ 17:00–19:00 thường phù hợp sau giờ học/làm.';
+  msgEl.textContent='🤖 Gợi ý AI: '+s; msgEl.style.display='block'; };
+</script></body></html>

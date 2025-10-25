@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>NutriFit – Tổng quan sức khoẻ</title>
+<style>
+  :root{
+    --fg:#111827; --muted:#6b7280; --line:#e5e7eb; --bg:#fff;
+    --accent:#111; --ring:#d1d5db; --p:82; /* % tiến độ */
+    --c1:#d97706; --c2:#16a34a; --c3:#2563eb; --c4:#0ea5e9;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--fg);background:var(--bg)}
+  .wrap{max-width:1100px;margin:0 auto;padding:16px}
+  header{padding-top:10px}
+  .topbar{display:flex;align-items:center;gap:12px}
+  .menu{width:22px;height:22px;display:inline-grid;place-items:center;border-radius:6px;border:1px solid var(--line)}
+  .icons{margin-left:auto;display:flex;gap:10px}
+  .ico{width:28px;height:28px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center}
+  .brand{font-size:48px; font-weight:900; text-align:center; margin:8px 0 2px}
+  .subtitle{color:#444; text-align:center; margin:0 0 12px}
+
+  /* Hero progress */
+  .hero{display:grid; place-items:center; padding:20px 0 10px}
+  .ring{
+    position:relative; width:360px; height:360px; border-radius:50%;
+    background:
+      conic-gradient(#9ca3af calc(var(--p)*1%), #e5e7eb 0);
+    display:grid; place-items:center;
+    filter:drop-shadow(0 2px 4px rgba(0,0,0,.05));
+  }
+  .ring::before{ /* lỗ giữa để tạo donut */
+    content:""; position:absolute; inset:20px; background:#fff; border-radius:50%;
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .progress{
+    position:relative; text-align:center;
+  }
+  .progress .val{font-size:64px; font-weight:800}
+  .mini{display:flex; gap:24px; justify-content:center; margin-top:8px; color:#111}
+  .mini .item{display:flex; align-items:center; gap:6px; font-size:14px}
+  .mini .dot{width:16px;height:16px;border-radius:4px;background:#111;display:inline-block}
+  .mini .dot.fire{background:#111}
+  .mini .dot.step{background:#111}
+  .mini .dot.time{background:#111}
+  .notch{ /* chấm nhỏ phía trên vòng */
+    position:absolute; top:-8px; left:50%; transform:translateX(-50%);
+    width:14px; height:14px; background:#9ca3af; border-radius:50%;
+    box-shadow:0 0 0 6px #e5e7eb;
+  }
+
+  /* Feature cards */
+  .features{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin:22px 0}
+  @media (max-width:900px){ .features{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:560px){ .features{grid-template-columns:1fr} .ring{width:280px;height:280px} .brand{font-size:36px} }
+  .card{
+    border:1px solid var(--line); border-radius:14px; padding:16px; background:#fafafa;
+    display:grid; gap:8px; min-height:150px;
+  }
+  .card .num{font-size:36px; font-weight:800; opacity:.9}
+  .c1 .num{color:var(--c1)} .c2 .num{color:var(--c2)}
+  .c3 .num{color:var(--c3)} .c4 .num{color:var(--c4)}
+  .card h3{margin:0; font-size:18px}
+  .card p{margin:0; color:#4b5563; font-size:14px; line-height:1.5}
+  .btn{
+    margin-top:6px; justify-self:start;
+    display:inline-flex; align-items:center; gap:6px;
+    padding:8px 12px; border-radius:999px; border:1px solid var(--line);
+    background:#fff; text-decoration:none; color:#111; font-weight:600; font-size:14px;
+  }
+
+  /* Small helpers for pictograms in hero (instead of external icons) */
+  .pic{font-weight:900; font-size:16px; width:20px; text-align:center; display:inline-block}
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <div class="topbar">
+    <div class="menu">≡</div>
+    <div class="icons">
+      <div class="ico">⚙️</div>
+      <div class="ico">👤</div>
+      <div class="ico">⋮</div>
+    </div>
+  </div>
+  <h1 class="brand">NutriFit</h1>
+  <p class="subtitle">Tổng quan sức khoẻ hằng ngày</p>
+</header>
+
+<main class="wrap">
+  <section class="hero" aria-label="Vòng tiến độ">
+    <div class="ring" style="--p:82">
+      <span class="notch" aria-hidden="true"></span>
+      <div class="progress">
+        <div class="val">82%</div>
+        <div class="mini">
+          <div class="item"><span class="pic">🔥</span><span>1800 calo</span></div>
+          <div class="item"><span class="pic">👟</span><span>9,500 bước</span></div>
+          <div class="item"><span class="pic">🏃</span><span>60 phút</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="features" aria-label="Chức năng">
+    <article class="card c1">
+      <div class="num">01</div>
+      <h3>Dinh Dưỡng</h3>
+      <p>Thực đơn cá nhân hoá, gợi ý món ăn lành mạnh theo sở thích và mục tiêu sức khoẻ của bạn.</p>
+      <a class="btn" href="nutrition.html">View more →</a>
+    </article>
+
+    <article class="card c2">
+      <div class="num">02</div>
+      <h3>Tập Luyện</h3>
+      <p>Lịch tập phù hợp thể trạng, video hướng dẫn và kết nối HLV chuyên nghiệp.</p>
+      <a class="btn" href="workout.html">View more →</a>
+
+    </article>
+
+    <article class="card c3">
+      <div class="num">03</div>
+      <h3>Lịch Khám Của Bạn</h3>
+      <p>Quản lý lịch hẹn y tế, nhắc nhở và tư vấn bổ sung sức khoẻ từ chuyên gia.</p>
+      <a class="btn" href="my-appointments.html">View more →</a>
+    </article>
+
+    <article class="card c4">
+      <div class="num">04</div>
+      <h3>Tiến Trình</h3>
+      <p>Theo dõi cân nặng, hoạt động thể chất và báo cáo sức khoẻ chi tiết theo thời gian.</p>
+      <a class="btn" href="progress.html">View more →</a>
+    </article>
+  </section>
+</main>
+
+</body>
+</html>
